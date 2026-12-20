@@ -14,11 +14,11 @@ function alAgregar(event) {
   }
 }
 
-const totalPiezas = computated(() =>
+const totalPiezas = computed(() =>
   listaCompras.value.reduce((suma, item) => suma + item.cantidad, 0),
 );
 
-const total = computated(() =>
+const total = computed(() =>
   listaCompras.value.reduce(
     (suma, item) => suma + item.precio * item.cantidad,
     0,
@@ -40,9 +40,10 @@ onUnmounted(() => {
     <p>Productos: {{ listaCompras.length }}</p>
     <ul>
       <li v-for="producto in listaCompras" :key="producto.uid">
-        {{ producto.nombre }} - ${{ producto.precio }}
+        {{ producto.nombre }} ({{producto.cantidad}})  - ${{ producto.precio * producto.cantidad}}
       </li>
     </ul>
+    <p> Total articulos: {{totalPiezas}} - Subtotal ${{total}}</p>
   </div>
 </template>
 
