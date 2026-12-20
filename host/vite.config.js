@@ -13,6 +13,11 @@ export default defineConfig({
           name: "productos",
           entry: "http://localhost:5001/remoteEntry.js",
         },
+        carrito: {
+          type: "module",
+          name: "carrito",
+          entry: "http://localhost:5002/remoteEntry.js",
+        },
       },
       shared: { vue: { singleton: true } },
       dts: false,
