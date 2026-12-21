@@ -1,13 +1,24 @@
 <script setup>
-  import { defineAsyncComponent } from "vue";
+import { ref, defineAsyncComponent } from "vue";
+import NoDisponible from "./components/NoDisponible.vue";
 
-  const ListaProductos = defineAsyncComponent(
-    () => import('productos/ListaProductos')
-  )
+const ListaProductos = defineAsyncComponent({
+  loader: () => import('productos/ListaProductos'),
+  errorComponent: NoDisponible,
+  timeout: 3000,
+})
 
-  const CarritoCompras = defineAsyncComponent(
-    ()=> import('carrito/CarritoCompras')
-  )
+const CarritoCompras = defineAsyncComponent({
+  loader: () => import('carrito/CarritoCompras'),
+  errorComponent: NoDisponible,
+  timeout: 3000,
+})
+
+
+const mensaje = ref('')
+function alVaciar(piezas) {
+  mensaje.value = `Se vació el carrito (${piezas} piezas)`
+}
 </script>
 
 <template>
@@ -15,5 +26,6 @@
   <ListaProductos />
 
   <h1> Carrito </h1>
-  <CarritoCompras />
+  <CarritoCompras titulo="Mi carrito de compras" moneda="USD" @vaciado="alVaciar" />
+  <p v-if="mensaje">{{ mensaje }}</p>
 </template>
